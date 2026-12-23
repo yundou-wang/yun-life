@@ -1,0 +1,111 @@
+*{box-sizing:border-box}
+:root{color:#302e42;background:#e8e6fa;font:500 16px/1.4 "PingFang SC","Microsoft YaHei",sans-serif;--glow:#b692fa;--x:50.15%;--y:37.3%;--tilt:26deg}
+body,h1{margin:0}
+main{width:100%;height:100svh;min-height:510px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;padding:0 6.3vw}
+button,input{appearance:none;background:none;border:0;color:inherit;font:inherit;padding:0}
+button,input[type=checkbox]{cursor:pointer}
+button:focus-visible,input[type=checkbox]:focus-visible{outline:2px solid #8666be;outline-offset:4px}
+svg{stroke:currentColor;fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.55}
+#art{position:absolute;width:max(100vw,177.69svh,907px);aspect-ratio:1672/941;left:0;top:0;transform:translate(min(0px,calc((100vw - 100%)*.28)),min(0px,calc((100svh - 100%)*.18)));pointer-events:none;user-select:none}
+#painting{position:absolute;inset:0;width:100%;height:100%;filter:saturate(.87) brightness(1.025);transition:filter .6s}
+#light{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:7%;aspect-ratio:1;opacity:.35;transition:opacity .4s;background:radial-gradient(circle,white 0 3%,#fff9 8%,transparent 66%);mix-blend-mode:screen}
+#light:before,#light:after{content:"";position:absolute;inset:49% -90%;background:linear-gradient(90deg,transparent,white,transparent);filter:drop-shadow(0 0 5px var(--glow))}
+#light:after{rotate:90deg;scale:.35 1}
+main:focus-within #light{opacity:1}
+#panel{width:clamp(364px,28.5vw,422px);max-width:100%;position:relative;padding:clamp(26px,2.25vw,36px);padding-bottom:37px;border-radius:32px;
+ background:linear-gradient(128deg,#ffffff91,#fffdff35 46%,#edeaff51 83%,#ffffff75);
+ backdrop-filter:blur(22px) saturate(119%);-webkit-backdrop-filter:blur(22px) saturate(119%);
+ box-shadow:inset 0 0 0 1px #fffe,inset 2px 2px 5px white,inset -1px -2px 4px #fff,inset 0 0 21px #fff9,0 2px 6px #65528529,0 24px 65px #56407d30}
+#panel:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(145deg,#fff0 12%,#fff4 27%,transparent 31%);pointer-events:none}
+h1{font:400 clamp(43px,3.42vw,51px)/1.15 "Times New Roman",serif;letter-spacing:-.028em;margin:0 0 25px;position:relative}
+#access{position:relative}
+#prompt,#recovery label{display:block;font-size:18px;letter-spacing:.095em;margin-bottom:14px}
+.well{display:flex;height:52px;border-radius:13px;background:#ffffff52;box-shadow:inset 0 2px 6px #5e51862e,0 1px 2px white,inset 0 0 0 1px #79669c52;transition:box-shadow .24s}
+.well:focus-within{box-shadow:inset 0 1px 6px #705e8826,inset 0 0 0 1.7px #9884c2,0 0 0 3px #ffffffdf,0 0 21px #b797eea8}
+.well input{min-width:0;flex:1;padding:0 0 0 20px;font-size:20px;letter-spacing:.3em;outline:none}
+.well input::placeholder{color:#5f5d70;letter-spacing:.24em}
+#eye{width:57px;display:grid;place-items:center;border-radius:13px}
+#eye svg{width:24px}
+#eye[aria-pressed=false] #slash{display:none}
+.row,#remember,#submit{display:flex;align-items:center}
+.row{justify-content:space-between;font-size:14px;margin:20px 0}
+#remember{gap:8px;cursor:pointer}
+#remember[hidden],[hidden]{display:none!important}
+#keep{margin:0;width:21px;height:21px;border-radius:5px;box-shadow:inset 0 0 0 1px #78718c,inset 0 3px 6px #554d7c24,0 0 0 1px #fff,0 2px 4px #47416c22}
+#keep:checked{background:#8571b4;display:grid;place-items:center}
+#keep:checked:after{content:"";width:10px;height:5px;border:solid white;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+#forgot{text-decoration:underline;text-underline-offset:4px;margin-left:auto}
+#submit{width:100%;height:53px;justify-content:center;gap:13px;font-size:22px;border-radius:14px;background:linear-gradient(168deg,#e4e3f4a8,#f9faff86 56%,#dedbeecc);box-shadow:inset 0 0 0 1.5px #fff,inset 0 4px 6px #766b9d4a,inset 0 -5px 8px #fffffffa,0 6px 12px #564b7638;transition:filter .22s,transform .2s}
+#submit svg{width:24px;transition:translate .26s}
+#submit:hover{filter:brightness(1.05)}
+#submit:hover svg{translate:4px}
+#submit:active{transform:scale(.97)}
+#status{position:absolute;top:calc(100% + 9px);width:100%;text-align:center;font-size:13px;color:#8d294b}
+#recovery{margin-bottom:20px}
+#secret{letter-spacing:.05em;font-size:16px}
+.error .well{box-shadow:inset 0 0 0 1.6px #ba516b,0 0 15px #ff739240}
+main:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 38%,white 15%,#f5f2ff 65%);opacity:0;transition:opacity .48s .45s}
+.success #panel{transition:opacity .48s,transform .5s;opacity:0;transform:translateY(-10px)}
+.success #light{scale:14;transform-origin:0 0;transition:scale .9s ease-in}
+.success:after{opacity:1}
+@media(max-aspect-ratio:6/5){
+ main{padding:0 4vw}
+ #art{transform:translate(-12%,0)}
+}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+ main,main.tide{align-items:flex-end;justify-content:center;min-height:680px;padding:0 16px 5svh}
+ #art{width:max(165vw,950px);transform:translate(-4%,0)}
+ #panel{padding:23px 22px 34px}
+ h1{font-size:39px;margin-bottom:17px}
+ .row{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* Clockwork and water are already part of this plate. Align light with the vortex. */
+.tide{justify-content:flex-start;padding-inline:3.6vw;--x:32.1%;--y:47.8%;--glow:#ffdc8c;background:linear-gradient(155deg,#dad9ff,#ede5fc 49%,#d7d7f6)}
+.tide #art{
+ width:100vw;left:5.5%;top:50%;transform:translateY(-50%);
+ mask-image:linear-gradient(to right,transparent,black 13%),linear-gradient(transparent,black 7%,black 93%,transparent);
+ mask-composite:intersect
+}
+.tide #panel{width:clamp(342px,25.8vw,404px);padding-inline:clamp(24px,1.94vw,32px)}
+.tide h1{font-size:clamp(42px,3.22vw,50px)}
+.tide #submit{background:linear-gradient(165deg,#fff8e9b8,#fffcf4c9 49%,#f6e2b58c);box-shadow:inset 0 0 0 1.5px #fff,inset 0 4px 7px #ae8d5754,inset 0 -5px 8px #fffffff7,0 6px 12px #66588e30}
+.tide #light{opacity:.73;mix-blend-mode:normal;background:radial-gradient(circle,#fff 0 4%,#ffedbc9c 11%,transparent 58%)}
+.tide:focus-within #light{opacity:1}
+.tide #light:before,.tide #light:after{inset:49% -9%;background:linear-gradient(90deg,transparent,#fff2c9,white,#fff2c9,transparent)}
+.tide #light:after{scale:.53 .7}
+.tide:after{background:radial-gradient(circle at 39% 48%,#fff6da 0,#f7f4ff 72%)}
+@media(min-aspect-ratio:17/10){.tide #art{width:100vw;left:5.5%;mask-image:linear-gradient(to right,transparent,black 14%)}}
+@media(max-width:1240px) and (min-width:741px){
+ .tide{padding-inline:2.7vw}
+ .tide #panel{width:320px;padding-inline:21px}
+ .tide h1{font-size:40px}
+ .tide .row{font-size:13px}
+}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+ main.tide{justify-content:center}
+ .tide #art{width:145vw;top:0;left:auto;right:-10%;transform:none;mask-image:linear-gradient(black 76%,transparent)}
+}
+#confirm{margin-top:16px}
+#confirm label{display:block;margin-bottom:12px}
+#confirm p{font-size:13px;margin:12px 0 0;color:#544a67}
+#panel:has(#confirm:not([hidden])){padding-bottom:54px}
+#panel:has(#confirm:not([hidden])) h1{font-size:36px;margin-bottom:16px}
+#panel:has(#confirm:not([hidden])) .row{margin:12px 0}
+main:has(#confirm:not([hidden])){min-height:700px}
+#download:not([hidden]){display:block;margin:10px auto 0;text-align:center;color:#433962}
+#status{line-height:1.3}
+#submit:disabled{cursor:wait}
+#code,#again{letter-spacing:.18em}
+#light{transition:width .36s,opacity .4s}
+@media(max-width:370px){.tide #panel{padding-inline:16px}.tide h1{font-size:33px} .well input{padding-left:12px;font-size:18px}}
+#confirmEye{width:57px;display:grid;place-items:center}
+#confirmEye svg{width:24px}
+#confirmEye[aria-pressed=false] svg path:last-child{display:none}
+#status{color:#534568}
+.error #status{color:#912a4c}
+#panel:has(#confirm:not([hidden])) h1{font-size:clamp(27px,2.12vw,35px)}
+#status{font-size:12px}
+#import{position:absolute;top:calc(100% + 9px);left:0;width:100%;text-align:center;font-size:13px;color:#54426f;text-decoration:underline;text-underline-offset:3px}
+#panel:has(#import:not([hidden])):has(#status:not(:empty)){padding-bottom:58px}
+#status:not(:empty) + #import{top:calc(100% + 29px)}
