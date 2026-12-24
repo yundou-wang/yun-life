@@ -24,7 +24,7 @@ export async function openKey(device,code,vault){
  const key=await unseal(wrapping,vault.pass,'pass')
  return raw(key,'decrypt')
 }
-const packageId='08e1e9a73f0960144176b6058cd20c8df3f7f480d26c033276fe30a985333f6b'
+const packageId='810d37ef115549b5a65f0153447c6c162f9de98d87f90eac92210c037e037c56'
 const localPackageKey='yun.life.package.v2'
 export async function havePackage(){
  const saved=await session('get',undefined,localPackageKey)
