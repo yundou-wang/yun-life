@@ -1,5 +1,5 @@
-import {parseConfig} from './install.js?v=pearl3'
-import {openKey,readLake,rekey,session,havePackage,importPackage,privateFile} from './archive.js?v=pearl3'
+import {parseConfig} from './install.js?v=pearl4'
+import {openKey,readLake,rekey,session,havePackage,importPackage,privateFile} from './archive.js?v=pearl4'
 const $=id=>document.getElementById(id)
 const page=document.querySelector('main'),form=$('access'),code=$('code'),secret=$('secret'),again=$('again')
 const submit=$('submit'),status=$('status'),link=$('download')
@@ -94,7 +94,7 @@ for(const field of [secret,code,again]){
 }
 function replaceWithLock(){
  document.documentElement.style.visibility='hidden'
- location.replace('./?v=pearl3')
+ location.replace('./?v=pearl4')
 }
 async function lock(){
  document.documentElement.style.visibility='hidden'
