@@ -24,7 +24,7 @@ export async function openKey(device,code,vault){
  const key=await unseal(wrapping,vault.pass,'pass')
  return raw(key,'decrypt')
 }
-const packageId='2b8d7252aed25b6191e626f5168b31bb8d3630dc1bba631511be66d728ef46e1'
+const packageId='3a7809ab385c3a6a0ea52c5f974a2a7435700eba979255a9ea81541a294e2d9d'
 const localPackageKey='yun.life.package.v2'
 export async function havePackage(){
  const saved=await session('get',undefined,localPackageKey)
@@ -60,7 +60,7 @@ export async function readLake(key){
   if(!urls[name])throw Error('asset')
   return urls[name]
  })
- const types={js:'text/javascript',css:'text/css',webp:'image/webp',png:'image/png',mp3:'audio/mpeg'}
+ const types={html:'text/html;charset=utf-8',js:'text/javascript',css:'text/css',webp:'image/webp',png:'image/png',mp3:'audio/mpeg'}
  for(const [name,kind,value] of files){
   const type=types[name.split('.').pop()]
   const data=kind==='text'?fill(value):bytes(value)
